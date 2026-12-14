@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>蝦皮推廣優惠連結轉換器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff4ef; --bg2:#ffe9dd; --card:#ffffff; --ink:#2b211c; --muted:#7a6a62;
+    --line:#f0ddd2; --brand:#ee4d2d; --brand-dark:#d63e20; --brand-soft:#fff0e9;
+    --coupon-bg:#fff8e6; --coupon-line:#f5d98b; --coupon-ink:#7a4a00;
+    --ok:#12805c; --ok-bg:#e6f6ef; --warn:#b3261e; --warn-bg:#fdecea;
+    --input-bg:#fdf8f5; --shadow:0 18px 44px rgba(190,74,38,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1a120e; --bg2:#241611; --card:#2a1c15; --ink:#f7ece5; --muted:#c4a99b;
+      --line:#453026; --brand:#ff6a45; --brand-dark:#ee4d2d; --brand-soft:#3a2117;
+      --coupon-bg:#33270f; --coupon-line:#6b551f; --coupon-ink:#ffd98a;
+      --ok:#5fd3a5; --ok-bg:#123128; --warn:#ff9d94; --warn-bg:#3d1a16;
+      --input-bg:#211510; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(560px 320px at 85% -60px, var(--bg2), transparent 70%),
+      var(--bg);
+    padding:20px 16px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100dvh;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px 22px 22px}
+  @media (max-width:480px){ .card{padding:22px 16px 18px;border-radius:18px} body{padding-left:12px;padding-right:12px} }
+
+  h1{font-size:clamp(22px,5.6vw,28px);font-weight:900;letter-spacing:.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h1 .link-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center}
+  .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+  .coupon{
+    position:relative;background:var(--coupon-bg);border:1.5px dashed var(--coupon-line);
+    border-radius:14px;padding:14px 16px;color:var(--coupon-ink);margin-bottom:20px;
+  }
+  .coupon .big{font-size:18px;font-weight:900;margin:0 0 4px}
+  .coupon .big b{color:var(--brand);font-size:22px}
+  .coupon p{margin:0;font-size:13.5px;line-height:1.65}
+
+  .steps{display:flex;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .steps li{flex:1;background:var(--brand-soft);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;font-weight:700;line-height:1.45}
+  .steps .n{display:block;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;line-height:22px;font-weight:900}
+
+  label{font-size:14.5px;font-weight:700;display:block;margin-bottom:8px}
+  label .hint{font-weight:400;color:var(--muted);font-size:13px}
+  textarea{
+    width:100%;min-height:132px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--input-bg);color:var(--ink);padding:14px;font:inherit;font-size:15px;line-height:1.7;
+    word-break:break-all;
+  }
+  textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+  textarea::placeholder{color:var(--muted);opacity:.75}
+
+  .actions{display:flex;gap:10px;margin-top:14px}
+  button{font:inherit;cursor:pointer;min-height:52px;border-radius:14px;font-weight:900}
+  .btn-convert{
+    flex:1;border:0;background:linear-gradient(180deg,#ff6a45,var(--brand-dark));color:#fff;
+    font-size:17px;box-shadow:0 10px 22px rgba(238,77,45,.35);
+  }
+  .btn-convert:active{transform:translateY(1px)}
+  .btn-clear{flex:none;padding:0 22px;background:transparent;border:1.5px solid var(--line);color:var(--muted);font-size:15px}
+
+  .notice{display:none;margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;font-weight:500}
+  .notice.show{display:block}
+  .notice.warn{background:var(--warn-bg);color:var(--warn)}
+  .notice.info{background:var(--coupon-bg);color:var(--coupon-ink)}
+
+  .results{display:none;margin-top:22px}
+  .results.show{display:block}
+  .results-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .results-head h2{font-size:17px;font-weight:900;margin:0}
+  .results-head h2 .count{color:var(--brand)}
+  .btn-copy-all{
+    min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--card);font-size:14px;
+  }
+  .result{
+    border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--input-bg);
+  }
+  .result .url{font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.6;margin:0 0 12px}
+  .result .row{display:flex;gap:10px}
+  .btn-buy{
+    flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;
+    background:var(--brand);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:0 12px;text-align:center;
+  }
+  .btn-buy:active{background:var(--brand-dark)}
+  .btn-copy{
+    flex:none;min-height:50px;padding:0 16px;border:1.5px solid var(--brand);border-radius:12px;
+    background:transparent;color:var(--brand);font-size:14.5px;
+  }
+  .btn-copy.done{border-color:var(--ok);color:var(--ok)}
+  @media (max-width:400px){ .result .row{flex-direction:column} .btn-copy{width:100%} }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--card);
+    padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;z-index:10;max-width:calc(100vw - 32px);text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){ .toast{transition:none} .btn-convert:active{transform:none} }
+
+  footer{max-width:640px;margin:18px auto 6px;padding:0 8px;color:var(--muted);font-size:12.5px;line-height:1.75;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <h1>
+      <span class="link-ic" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </span>
+      蝦皮推廣優惠連結轉換器
+    </h1>
+    <p class="sub">貼上想買的商品連結，轉成推廣連結後點進蝦皮，結帳時就能套用推廣券。</p>
+
+    <div class="coupon">
+      <p class="big">推廣 <b>93 折券</b>　低消 $49、最高折 $50</p>
+      <p>一人一天 5 張券、每天 00 點更新、數量有限。券面與資格以蝦皮結帳頁顯示為準。</p>
+    </div>
+
+    <ol class="steps">
+      <li><span class="n">1</span>貼上商品連結</li>
+      <li><span class="n">2</span>按轉換按鈕</li>
+      <li><span class="n">3</span>點購買連結結帳套券</li>
+    </ol>
+
+    <label for="input">請貼上蝦皮商品網址 <span class="hint">（最多 5 個，一行一個）</span></label>
+    <textarea id="input" rows="5" spellcheck="false" autocomplete="off"
+      placeholder="連結貼這裡&#10;https://s.shopee.tw/xxxx1&#10;https://tw.shp.ee/xxxx2&#10;（一行一個網址，最多可貼 5 個）"></textarea>
+
+    <div class="actions">
+      <button type="button" class="btn-convert" id="convertBtn">轉換為推廣優惠連結</button>
+      <button type="button" class="btn-clear" id="clearBtn">清空</button>
+    </div>
+
+    <div class="notice" id="notice" role="alert"></div>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="results-head">
+        <h2>成功轉換 <span class="count" id="resultCount">0</span> 個連結</h2>
+        <button type="button" class="btn-copy-all" id="copyAllBtn">一鍵複製全部</button>
+      </div>
+      <div id="resultList"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  本頁連結為蝦皮分潤推廣連結，透過連結購買可能讓推廣者獲得分潤，不影響你的購買價格；優惠券適用與否以蝦皮結帳頁為準。請符合蝦皮推廣相關規範。
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var AFFILIATE_ID = "16310090022";
+  var MAX = 5;
+
+  var input = document.getElementById("input");
+  var notice = document.getElementById("notice");
+  var results = document.getElementById("results");
+  var resultList = document.getElementById("resultList");
+  var resultCount = document.getElementById("resultCount");
+  var toast = document.getElementById("toast");
+  var converted = [];
+  var toastTimer = null;
+
+  function showNotice(text, kind) {
+    notice.textContent = text;
+    notice.className = "notice show " + (kind || "warn");
+  }
+  function hideNotice() {
+    notice.textContent = "";
+    notice.className = "notice";
+  }
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  // 從貼上的整段文字裡擷取 URL（可能夾著商品名等文字）
+  function extractUrls(text) {
+    var matches = text.match(/https?:\/\/[^\s<>"'）】」』]+/gi) || [];
+    return matches.map(function (u) {
+      return u.replace(/[，。、；：！？,.!?;:]+$/, "");
+    });
+  }
+
+  function isShopeeUrl(u) {
+    try {
+      var host = new URL(u).hostname.toLowerCase();
+      return host === "s.shopee.tw" ||
+             host === "tw.shp.ee" ||
+             host === "shopee.tw" ||
+             host.slice(-10) === ".shopee.tw";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function random4() {
+    var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    var s = "";
+    for (var i = 0; i < 4; i++) {
+      s += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return s;
+  }
+
+  function buildLink(original, index) {
+    var ts = Math.floor(Date.now() / 1000) + index;
+    var subId = "web_" + ts + "_" + random4();
+    return "https://s.shopee.tw/an_redir?origin_link=" + encodeURIComponent(original) +
+           "&affiliate_id=" + AFFILIATE_ID +
+           "&sub_id=" + subId;
+  }
+
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(doneMsg);
+      } catch (e) {
+        showToast("複製失敗，請長按連結手動複製");
+      }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(doneMsg);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function renderResults() {
+    resultList.innerHTML = "";
+    resultCount.textContent = converted.length;
+    converted.forEach(function (link, i) {
+      var card = document.createElement("div");
+      card.className = "result";
+
+      var url = document.createElement("p");
+      url.className = "url";
+      url.textContent = link;
+      card.appendChild(url);
+
+      var row = document.createElement("div");
+      row.className = "row";
+
+      var buy = document.createElement("a");
+      buy.className = "btn-buy";
+      buy.href = link;
+      buy.target = "_blank";
+      buy.rel = "noopener noreferrer";
+      buy.textContent = "購買商品 " + (i + 1);
+      row.appendChild(buy);
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-copy";
+      copyBtn.textContent = "複製此連結";
+      copyBtn.addEventListener("click", function () {
+        copyText(link, "已複製連結 " + (i + 1));
+        copyBtn.textContent = "已複製 ✓";
+        copyBtn.classList.add("done");
+        setTimeout(function () {
+          copyBtn.textContent = "複製此連結";
+          copyBtn.classList.remove("done");
+        }, 2000);
+      });
+      row.appendChild(copyBtn);
+
+      card.appendChild(row);
+      resultList.appendChild(card);
+    });
+    results.classList.add("show");
+  }
+
+  function convert() {
+    hideNotice();
+    var text = input.value.trim();
+    if (!text) {
+      showNotice("請先貼上蝦皮商品網址！");
+      input.focus();
+      return;
+    }
+    var urls = extractUrls(text);
+    var valid = urls.filter(isShopeeUrl);
+    if (valid.length === 0) {
+      showNotice("請貼上蝦皮商品網址（s.shopee.tw 短連結或 shopee.tw 商品網址）");
+      return;
+    }
+    var notes = [];
+    if (valid.length > MAX) {
+      notes.push("最多一次只能轉換5個連結喔！已為您取前5個進行轉換");
+      valid = valid.slice(0, MAX);
+    }
+    var invalidCount = urls.length - urls.filter(isShopeeUrl).length;
+    if (invalidCount > 0) {
+      notes.push("有 " + invalidCount + " 個不是蝦皮連結，已自動略過");
+    }
+    if (notes.length) showNotice(notes.join("；"), "info");
+
+    converted = valid.map(buildLink);
+    renderResults();
+    results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function clearAll() {
+    input.value = "";
+    converted = [];
+    resultList.innerHTML = "";
+    results.classList.remove("show");
+    hideNotice();
+    input.focus();
+  }
+
+  document.getElementById("convertBtn").addEventListener("click", convert);
+  document.getElementById("clearBtn").addEventListener("click", clearAll);
+  document.getElementById("copyAllBtn").addEventListener("click", function () {
+    if (!converted.length) return;
+    copyText(converted.join("\n"), "已複製全部 " + converted.length + " 個連結");
+  });
+})();
+</script>
+</body>
+</html>
