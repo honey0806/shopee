@@ -3,103 +3,208 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>蝦皮推廣優惠連結轉換器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fff4ef; --bg2:#ffe9dd; --card:#ffffff; --ink:#2b211c; --muted:#7a6a62;
-    --line:#f0ddd2; --brand:#ee4d2d; --brand-dark:#d63e20; --brand-soft:#fff0e9;
-    --coupon-bg:#fff8e6; --coupon-line:#f5d98b; --coupon-ink:#7a4a00;
-    --ok:#12805c; --ok-bg:#e6f6ef; --warn:#b3261e; --warn-bg:#fdecea;
-    --input-bg:#fdf8f5; --shadow:0 18px 44px rgba(190,74,38,.14);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1a120e; --bg2:#241611; --card:#2a1c15; --ink:#f7ece5; --muted:#c4a99b;
-      --line:#453026; --brand:#ff6a45; --brand-dark:#ee4d2d; --brand-soft:#3a2117;
-      --coupon-bg:#33270f; --coupon-line:#6b551f; --coupon-ink:#ffd98a;
-      --ok:#5fd3a5; --ok-bg:#123128; --warn:#ff9d94; --warn-bg:#3d1a16;
-      --input-bg:#211510; --shadow:0 18px 44px rgba(0,0,0,.45);
-    }
+    --bg:#ffffff;
+    --card:#ffffff; --ink:#2b211c; --muted:#7d6c63;
+    --line:#f2ded2; --brand:#ee4d2d; --brand-dark:#d63e20; --brand-soft:#fff0e9;
+    --ticket-bg:#fffaf6; --ticket-ink:#2b211c; --ticket-muted:#7d6c63;
+    --ok:#12805c; --warn:#b3261e; --warn-bg:#fdecea;
+    --info-bg:#fff6df; --info-ink:#7a4a00;
+    --input-bg:#fdf8f5;
+    --shadow:0 24px 54px rgba(190,74,38,.14), 0 4px 14px rgba(190,74,38,.07);
   }
   *{box-sizing:border-box}
   body{
-    margin:0; font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    margin:0;
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
     color:var(--ink);
-    background:
-      radial-gradient(560px 320px at 85% -60px, var(--bg2), transparent 70%),
-      var(--bg);
-    padding:20px 16px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    background:#ffffff;
+    padding:22px 16px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     min-height:100dvh;
   }
-  .wrap{max-width:640px;margin:0 auto}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px 22px 22px}
-  @media (max-width:480px){ .card{padding:22px 16px 18px;border-radius:18px} body{padding-left:12px;padding-right:12px} }
-
-  h1{font-size:clamp(22px,5.6vw,28px);font-weight:900;letter-spacing:.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-  h1 .link-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center}
-  .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.65}
-
-  .coupon{
-    position:relative;background:var(--coupon-bg);border:1.5px dashed var(--coupon-line);
-    border-radius:14px;padding:14px 16px;color:var(--coupon-ink);margin-bottom:20px;
+  .wrap{max-width:620px;margin:0 auto}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);overflow:hidden;
+    animation:rise .45s ease both;
   }
-  .coupon .big{font-size:18px;font-weight:900;margin:0 0 4px}
-  .coupon .big b{color:var(--brand);font-size:22px}
-  .coupon p{margin:0;font-size:13.5px;line-height:1.65}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (max-width:480px){
+    body{padding:14px 12px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    .card{border-radius:22px}
+  }
 
-  .steps{display:flex;gap:8px;margin:0 0 20px;padding:0;list-style:none}
-  .steps li{flex:1;background:var(--brand-soft);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;font-weight:700;line-height:1.45}
-  .steps .n{display:block;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;line-height:22px;font-weight:900}
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#ff7337 0%,#ee4d2d 55%,#d63e20 100%);
+    padding:24px 24px 22px;
+  }
+  .hero::before{
+    content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+    border:34px solid rgba(255,255,255,.10);top:-150px;right:-90px;
+  }
+  .hero::after{
+    content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.08);bottom:-95px;left:-45px;
+  }
+  .hero > *{position:relative;z-index:1}
+  .brand-row{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+  .brand-row .link-ic{
+    flex:none;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;
+  }
+  .brand-row .name{font-size:14.5px;font-weight:900;letter-spacing:.04em}
+  .brand-row .pill{
+    margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:4px 11px;border-radius:999px;
+  }
+  h1{
+    margin:0;font-size:clamp(27px,7vw,36px);font-weight:900;line-height:1.25;letter-spacing:.01em;
+    text-wrap:balance;
+  }
+  h1 .hl{
+    font-family:"Montserrat","Noto Sans TC",sans-serif;font-weight:800;
+    background:#fff;color:var(--brand-dark);border-radius:10px;padding:0 .18em;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .sub{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.93)}
 
-  label{font-size:14.5px;font-weight:700;display:block;margin-bottom:8px}
-  label .hint{font-weight:400;color:var(--muted);font-size:13px}
+  /* ---------- Coupon ticket ---------- */
+  .ticket{
+    margin-top:18px;display:flex;align-items:stretch;
+    background:var(--ticket-bg);color:var(--ticket-ink);border-radius:16px;
+    box-shadow:0 12px 26px rgba(120,30,5,.28);
+  }
+  .ticket .off{
+    flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:12px 18px 10px;color:var(--brand-dark);text-align:center;
+  }
+  .ticket .off .num{
+    font-family:"Montserrat",sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;
+  }
+  .ticket .off .unit{font-size:14px;font-weight:900;margin-top:3px;letter-spacing:.14em}
+  .ticket .perf{
+    flex:none;width:0;border-left:2px dashed #f0c9b4;margin:12px 0;position:relative;
+  }
+  .ticket .detail{
+    flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;
+    padding:12px 16px;
+  }
+  .ticket .detail .main{font-size:16.5px;font-weight:900;line-height:1.4;white-space:nowrap}
+  .ticket .detail .main b{color:var(--brand-dark);font-family:"Montserrat","Noto Sans TC",sans-serif}
+  .ticket .detail .note{font-size:12.5px;color:var(--ticket-muted);line-height:1.55}
+  @media (max-width:400px){
+    .hero{padding:20px 18px 18px}
+    .ticket .off{padding:10px 13px 8px}
+    .ticket .off .num{font-size:34px}
+    .ticket .detail{padding:10px 12px}
+    .ticket .detail .main{font-size:15px}
+  }
+
+  /* ---------- Body ---------- */
+  .body{padding:20px 24px 24px}
+  @media (max-width:480px){ .body{padding:18px 18px 20px} }
+
+  .steps{
+    position:relative;display:flex;margin:2px 0 22px;padding:0;list-style:none;
+  }
+  .steps::before{
+    content:"";position:absolute;top:13px;left:16.6%;right:16.6%;
+    border-top:2px dashed var(--line);
+  }
+  .steps li{
+    position:relative;flex:1;text-align:center;font-size:13.5px;font-weight:700;
+    line-height:1.4;white-space:nowrap;
+  }
+  .steps .n{
+    display:grid;place-items:center;width:27px;height:27px;margin:0 auto 7px;border-radius:50%;
+    background:var(--brand);color:#fff;font-family:"Montserrat",sans-serif;font-size:13.5px;font-weight:800;
+    box-shadow:0 0 0 5px var(--card);
+  }
+
+  .label-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+  label{font-size:15.5px;font-weight:900}
+  .label-row .hint{font-size:12.5px;color:var(--muted);white-space:nowrap}
   textarea{
-    width:100%;min-height:132px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
-    background:var(--input-bg);color:var(--ink);padding:14px;font:inherit;font-size:15px;line-height:1.7;
-    word-break:break-all;
+    width:100%;min-height:118px;resize:vertical;border:2px solid var(--line);border-radius:16px;
+    background:var(--input-bg);color:var(--ink);padding:14px 15px;font:inherit;font-size:15px;line-height:1.7;
+    word-break:break-all;transition:border-color .18s,box-shadow .18s;
   }
-  textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+  textarea:focus{
+    outline:none;border-color:var(--brand);
+    box-shadow:0 0 0 4px var(--brand-soft);
+  }
   textarea::placeholder{color:var(--muted);opacity:.75}
 
   .actions{display:flex;gap:10px;margin-top:14px}
-  button{font:inherit;cursor:pointer;min-height:52px;border-radius:14px;font-weight:900}
+  button{font:inherit;cursor:pointer;min-height:54px;border-radius:15px;font-weight:900}
   .btn-convert{
-    flex:1;border:0;background:linear-gradient(180deg,#ff6a45,var(--brand-dark));color:#fff;
-    font-size:17px;box-shadow:0 10px 22px rgba(238,77,45,.35);
+    flex:1;border:0;color:#fff;font-size:17px;letter-spacing:.02em;
+    background:linear-gradient(180deg,#ff6a45,var(--brand-dark));
+    box-shadow:0 12px 24px rgba(238,77,45,.35);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .12s,box-shadow .12s;
   }
-  .btn-convert:active{transform:translateY(1px)}
-  .btn-clear{flex:none;padding:0 22px;background:transparent;border:1.5px solid var(--line);color:var(--muted);font-size:15px}
+  .btn-convert:hover{box-shadow:0 14px 28px rgba(238,77,45,.42)}
+  .btn-convert:active{transform:translateY(1px) scale(.995)}
+  .btn-clear{
+    flex:none;padding:0 22px;background:transparent;border:1.5px solid var(--line);
+    color:var(--muted);font-size:15px;
+  }
+  .btn-clear:active{background:var(--brand-soft)}
+  .support{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
 
-  .notice{display:none;margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;font-weight:500}
+  .notice{display:none;margin-top:14px;border-radius:13px;padding:12px 14px;font-size:14px;line-height:1.6;font-weight:500}
   .notice.show{display:block}
   .notice.warn{background:var(--warn-bg);color:var(--warn)}
-  .notice.info{background:var(--coupon-bg);color:var(--coupon-ink)}
+  .notice.info{background:var(--info-bg);color:var(--info-ink)}
 
-  .results{display:none;margin-top:22px}
+  /* ---------- Results ---------- */
+  .results{display:none;margin-top:24px}
   .results.show{display:block}
   .results-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .results-head h2{font-size:17px;font-weight:900;margin:0}
-  .results-head h2 .count{color:var(--brand)}
+  .results-head h2{font-size:16.5px;font-weight:900;margin:0;display:flex;align-items:center;gap:8px}
+  .results-head h2 .count{
+    font-family:"Montserrat",sans-serif;background:var(--brand);color:#fff;
+    min-width:26px;height:26px;padding:0 7px;border-radius:999px;
+    display:inline-grid;place-items:center;font-size:14px;
+  }
   .btn-copy-all{
-    min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--card);font-size:14px;
+    min-height:42px;padding:0 16px;border:0;border-radius:12px;
+    background:var(--ink);color:var(--card);font-size:14px;
   }
   .result{
-    border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--input-bg);
+    border:1.5px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;
+    background:var(--input-bg);animation:rise .35s ease both;
   }
-  .result .url{font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.6;margin:0 0 12px}
+  .result .url-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+  .result .idx{
+    flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+    font-family:"Montserrat",sans-serif;font-size:13px;font-weight:800;
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .result .url{
+    flex:1;min-width:0;font-size:12px;color:var(--muted);word-break:break-all;line-height:1.6;margin:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
   .result .row{display:flex;gap:10px}
   .btn-buy{
-    flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border-radius:13px;
     background:var(--brand);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:0 12px;text-align:center;
+    box-shadow:0 8px 18px rgba(238,77,45,.28);
   }
   .btn-buy:active{background:var(--brand-dark)}
   .btn-copy{
-    flex:none;min-height:50px;padding:0 16px;border:1.5px solid var(--brand);border-radius:12px;
+    flex:none;min-height:50px;padding:0 16px;border:1.5px solid var(--brand);border-radius:13px;
     background:transparent;color:var(--brand);font-size:14.5px;
   }
   .btn-copy.done{border-color:var(--ok);color:var(--ok)}
@@ -113,51 +218,79 @@
     box-shadow:0 12px 30px rgba(0,0,0,.25);
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (prefers-reduced-motion: reduce){ .toast{transition:none} .btn-convert:active{transform:none} }
+  @media (prefers-reduced-motion: reduce){
+    .card,.result{animation:none}
+    .toast,.btn-convert,textarea{transition:none}
+    .btn-convert:active{transform:none}
+  }
 
-  footer{max-width:640px;margin:18px auto 6px;padding:0 8px;color:var(--muted);font-size:12.5px;line-height:1.75;text-align:center}
+  footer{
+    max-width:620px;margin:16px auto 6px;padding:0 10px;
+    color:var(--muted);font-size:12px;line-height:1.75;text-align:center;
+  }
 </style>
 </head>
 <body>
 <main class="wrap">
   <section class="card">
-    <h1>
-      <span class="link-ic" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      </span>
-      蝦皮推廣優惠連結轉換器
-    </h1>
-    <p class="sub">貼上想買的商品連結，轉成推廣連結後點進蝦皮，結帳時就能套用推廣券。</p>
-
-    <div class="coupon">
-      <p class="big">推廣 <b>93 折券</b>　低消 $49、最高折 $50</p>
-      <p>一人一天 5 張券、每天 00 點更新、數量有限。券面與資格以蝦皮結帳頁顯示為準。</p>
-    </div>
-
-    <ol class="steps">
-      <li><span class="n">1</span>貼上商品連結</li>
-      <li><span class="n">2</span>按轉換按鈕</li>
-      <li><span class="n">3</span>點購買連結結帳套券</li>
-    </ol>
-
-    <label for="input">請貼上蝦皮商品網址 <span class="hint">（最多 5 個，一行一個）</span></label>
-    <textarea id="input" rows="5" spellcheck="false" autocomplete="off"
-      placeholder="連結貼這裡&#10;https://s.shopee.tw/xxxx1&#10;https://tw.shp.ee/xxxx2&#10;（一行一個網址，最多可貼 5 個）"></textarea>
-
-    <div class="actions">
-      <button type="button" class="btn-convert" id="convertBtn">轉換為推廣優惠連結</button>
-      <button type="button" class="btn-clear" id="clearBtn">清空</button>
-    </div>
-
-    <div class="notice" id="notice" role="alert"></div>
-
-    <section class="results" id="results" aria-live="polite">
-      <div class="results-head">
-        <h2>成功轉換 <span class="count" id="resultCount">0</span> 個連結</h2>
-        <button type="button" class="btn-copy-all" id="copyAllBtn">一鍵複製全部</button>
+    <header class="hero">
+      <div class="brand-row">
+        <span class="link-ic" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <span class="name">蝦皮推廣優惠連結轉換器</span>
+        <span class="pill">每天 00:00 更新</span>
       </div>
-      <div id="resultList"></div>
-    </section>
+
+      <h1>買之前先轉連結<br>結帳領 <span class="hl">93 折</span> 券</h1>
+      <p class="sub">貼上想買的商品連結，轉成推廣連結後點進蝦皮，結帳時套券再下單。</p>
+
+      <div class="ticket">
+        <div class="off">
+          <span class="num">93</span>
+          <span class="unit">折券</span>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="detail">
+          <span class="main">低消 <b>$49</b> · 最高折 <b>$50</b></span>
+          <span class="note">一人一天 5 張、數量有限，券面與資格以蝦皮結帳頁顯示為準。</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <ol class="steps">
+        <li><span class="n">1</span>貼上連結</li>
+        <li><span class="n">2</span>按下轉換</li>
+        <li><span class="n">3</span>點購買套券</li>
+      </ol>
+
+      <div class="label-row">
+        <label for="input">商品連結</label>
+        <span class="hint">最多 5 個，一行一個</span>
+      </div>
+      <textarea id="input" rows="5" spellcheck="false" autocomplete="off"
+        placeholder="把蝦皮商品連結貼在這裡&#10;https://s.shopee.tw/xxxx"></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn-convert" id="convertBtn">
+          轉換為推廣優惠連結
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn-clear" id="clearBtn">清空</button>
+      </div>
+      <p class="support">支援 s.shopee.tw / tw.shp.ee / shopee.tw 連結</p>
+
+      <div class="notice" id="notice" role="alert"></div>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="results-head">
+          <h2>轉換成功 <span class="count" id="resultCount">0</span> 個連結</h2>
+          <button type="button" class="btn-copy-all" id="copyAllBtn">一鍵複製全部</button>
+        </div>
+        <div id="resultList"></div>
+      </section>
+    </div>
   </section>
 </main>
 
@@ -264,11 +397,21 @@
     converted.forEach(function (link, i) {
       var card = document.createElement("div");
       card.className = "result";
+      card.style.animationDelay = (i * 60) + "ms";
+
+      var urlRow = document.createElement("div");
+      urlRow.className = "url-row";
+
+      var idx = document.createElement("span");
+      idx.className = "idx";
+      idx.textContent = i + 1;
+      urlRow.appendChild(idx);
 
       var url = document.createElement("p");
       url.className = "url";
       url.textContent = link;
-      card.appendChild(url);
+      urlRow.appendChild(url);
+      card.appendChild(urlRow);
 
       var row = document.createElement("div");
       row.className = "row";
