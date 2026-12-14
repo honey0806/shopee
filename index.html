@@ -85,8 +85,24 @@
     box-shadow:0 12px 26px rgba(120,30,5,.28);
   }
   .ticket .off{
-    flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    flex:none;min-width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:12px 18px 10px;color:var(--brand-dark);text-align:center;
+  }
+  .ticket.member{
+    margin-top:12px;
+    background:linear-gradient(135deg,#fff8e8 0%,#fffdf7 55%,#fff1cf 100%);
+    border:2px solid #ffb020;
+    box-shadow:0 14px 30px rgba(120,60,0,.34);
+  }
+  .ticket.member .off{color:#b91c1c}
+  .ticket.member .perf{border-left-color:#f2c66d}
+  .ticket.member .detail{gap:5px}
+  .ticket.member .detail .main{white-space:normal}
+  .ticket.member .detail .note{color:#6b5847}
+  .member-tag{
+    align-self:flex-start;background:linear-gradient(90deg,#d63e20,#ee4d2d);color:#fff;
+    font-size:11.5px;font-weight:900;letter-spacing:.06em;line-height:1.4;
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
   }
   .ticket .off .num{
     font-family:"Montserrat",sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;
@@ -104,7 +120,7 @@
   .ticket .detail .note{font-size:12.5px;color:var(--ticket-muted);line-height:1.55}
   @media (max-width:400px){
     .hero{padding:20px 18px 18px}
-    .ticket .off{padding:10px 13px 8px}
+    .ticket .off{min-width:78px;padding:10px 13px 8px}
     .ticket .off .num{font-size:34px}
     .ticket .detail{padding:10px 12px}
     .ticket .detail .main{font-size:15px}
@@ -224,10 +240,6 @@
     .btn-convert:active{transform:none}
   }
 
-  footer{
-    max-width:620px;margin:16px auto 6px;padding:0 10px;
-    color:var(--muted);font-size:12px;line-height:1.75;text-align:center;
-  }
 </style>
 </head>
 <body>
@@ -254,6 +266,19 @@
         <div class="detail">
           <span class="main">低消 <b>$49</b> · 最高折 <b>$50</b></span>
           <span class="note">一人一天 5 張、數量有限，券面與資格以蝦皮結帳頁顯示為準。</span>
+        </div>
+      </div>
+
+      <div class="ticket member">
+        <div class="off">
+          <span class="num">9</span>
+          <span class="unit">折券</span>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="detail">
+          <span class="member-tag">12/18 會員日限定</span>
+          <span class="main">推廣 9 折券 · 低消 <b>$49</b> · 最高折 <b>$100</b></span>
+          <span class="note">貼上蝦皮想購買的商品連結，按下下方轉換按鈕，點擊購買商品即可去套用推廣券，一人一天 5 張券，每天 00 點更新，數量有限，用完為止。</span>
         </div>
       </div>
     </header>
@@ -293,10 +318,6 @@
     </div>
   </section>
 </main>
-
-<footer>
-  本頁連結為蝦皮分潤推廣連結，透過連結購買可能讓推廣者獲得分潤，不影響你的購買價格；優惠券適用與否以蝦皮結帳頁為準。請符合蝦皮推廣相關規範。
-</footer>
 
 <div class="toast" id="toast" role="status"></div>
 
