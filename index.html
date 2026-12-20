@@ -179,6 +179,25 @@
   .btn-clear:active{background:var(--brand-soft)}
   .support{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
 
+  /* ---------- LINE community ---------- */
+  .line-cta{
+    margin-top:18px;display:flex;align-items:center;gap:14px;
+    border:1.5px solid #b7e7c9;background:#f2fdf5;border-radius:17px;padding:15px 16px;
+  }
+  .line-cta .txt{flex:1;min-width:0}
+  .line-cta .ttl{font-size:15.5px;font-weight:900;line-height:1.45;color:#14532d}
+  .line-cta .desc{margin-top:3px;font-size:12.5px;line-height:1.55;color:#3f6b4f}
+  .btn-line{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:0 18px;border-radius:13px;background:#06c755;color:#fff;text-decoration:none;
+    font-weight:900;font-size:15px;box-shadow:0 8px 18px rgba(6,199,85,.28);white-space:nowrap;
+  }
+  .btn-line:active{background:#05a648}
+  @media (max-width:400px){
+    .line-cta{flex-direction:column;align-items:stretch;text-align:center}
+    .btn-line{width:100%}
+  }
+
   .notice{display:none;margin-top:14px;border-radius:13px;padding:12px 14px;font-size:14px;line-height:1.6;font-weight:500}
   .notice.show{display:block}
   .notice.warn{background:var(--warn-bg);color:var(--warn)}
@@ -292,6 +311,14 @@
         <button type="button" class="btn-clear" id="clearBtn">清空</button>
       </div>
       <p class="support">支援 s.shopee.tw / tw.shp.ee / shopee.tw 連結</p>
+
+      <div class="line-cta">
+        <div class="txt">
+          <div class="ttl">加入 LINE 社群，每天領蝦皮優惠</div>
+          <div class="desc">每日折扣好物＋領券提醒，免費加入</div>
+        </div>
+        <a class="btn-line" href="https://line.me/ti/g2/u4JSXCSm_6TK5bUx_tGR3wMQvP9hLEAfjHt57A" target="_blank" rel="noopener">加入社群</a>
+      </div>
 
       <div class="notice" id="notice" role="alert"></div>
 
